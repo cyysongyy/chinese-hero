@@ -136,7 +136,7 @@
         <select id="p-class">
           <option value="" disabled selected>👉 請選擇班級</option>
         </select>
-        <p class="hint">試用版：成績只存在這台電腦。每次開啟都需要重新選擇。</p>
+        <p class="hint">成績會記錄給老師。每次開啟都需要重新選擇。</p>
       </div>
     </div>
     <div id="roster" class="roster hidden"></div>
@@ -208,7 +208,7 @@
 <script>
 (function () {
   "use strict";
-  const BACKEND = '';
+  const BACKEND = 'https://script.google.com/macros/s/AKfycbx2oES5Yip5C-Jhhy0lfsBss4gaXaNqb_5pudaUIwbFGWNaLqwOdSL-P4hCzZzY-ejFew/exec';
   const SID = (function () {
     try {
       let v = sessionStorage.getItem('ch_sid');

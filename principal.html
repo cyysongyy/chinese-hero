@@ -164,7 +164,7 @@ body{background:#f0f4f8;font-family:"Microsoft JhengHei",sans-serif;min-height:1
 
 <script src="roster.js"></script>
 <script>
-const GAS_URL='';
+const GAS_URL='https://script.google.com/macros/s/AKfycbx2oES5Yip5C-Jhhy0lfsBss4gaXaNqb_5pudaUIwbFGWNaLqwOdSL-P4hCzZzY-ejFew/exec';
 const HARD_GRADES=['五','六'];
 function gasPost(body){return fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(r=>r.json());}
 function getSemester(ts){if(!ts)return'';const d=new Date(ts);if(isNaN(d))return'';const m=d.getMonth()+1,y=d.getFullYear()-1911;return m>=8?`${y}學年上學期`:`${y-1}學年下學期`;}
