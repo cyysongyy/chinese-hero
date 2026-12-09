@@ -59,6 +59,8 @@ def item(q, right, wrong, exp, concept, rng):
 
 def lesson(title, chars, lines, rng):
     qs, words = [], []
+    gist = [ln.split('|') for ln in lines if ln.startswith('M|')]
+    lines = [ln for ln in lines if not ln.startswith('M|')]
     for ln in lines:
         p = ln.split('|')
         if p[0] == 'F':
@@ -108,6 +110,9 @@ def lesson(title, chars, lines, rng):
         if len(v) == 3:
             qs.append(item(q, z, v, f'「{w}」讀作 {z}。', '字音', rng))
     assert len(qs) == 10, (title, len(qs))
+    for p in gist:  # 課文大意題（有查到課文內容的課才有），排在最後
+        assert len(set(p[2:])) == 4, p
+        qs.append(item(p[1], p[2], p[3:], f'重點是「{p[2]}」。', '課文大意', rng))
     return {'unit': title, 'qs': qs}
 
 QB = {}
