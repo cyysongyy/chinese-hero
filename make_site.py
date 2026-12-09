@@ -21,12 +21,9 @@ sub(r'\s*<div class="teacher-bar">.*?</div>\s*(?=<p class="note")', '\n    <div 
 if not GAS:
     sub(r'成績會記錄給老師。', '試用版：成績只存在這台電腦。')
 sub(r'<script src="(?:hard|zhuyin|figures)\.js"></script>\n', '', 3)
-sub(r'\s*<div class="qr-box">.*?class="qr-url" id="qr-url"></div>\s*</div>', '')
-sub(r"\$\('qr-url'\)\.textContent = '[^']*';", '')
 sub(r"function leave\(\) \{\n    if \(!player\) return;", "function leave() {\n    if (!player || !BACKEND) return;")
 sub(r'➕ ➖ ✖️ ➗', '📖 ✏️ 📝')
-sub(r'grid-template-columns:200px 1fr; gap:26px;', 'grid-template-columns:1fr; gap:26px;')
-sub(r'</style>', '  .login-body { text-align:center; } .login-body .steps { justify-content:center; }\n</style>')
+sub(r'https://cyysongyy\.github\.io/math-hero/', URL)
 open('index.html', 'w', encoding='utf-8', newline='\n').write(s)
 shutil.copy(SRC + r'\roster.js', 'roster.js')
 

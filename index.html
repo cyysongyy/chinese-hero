@@ -69,7 +69,7 @@
   @keyframes bob { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
   .hero-rocket { display:block; } .hero h1 { color:#fff; font-size:2.3rem; margin:6px 0 4px; letter-spacing:2px; }
   .hero .hero-tag { display:inline-block; background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.45); padding:3px 14px; border-radius:999px; font-size:1rem; }
-  .login-body { display:grid; grid-template-columns:1fr; gap:26px; padding:26px 28px 8px; align-items:center; text-align:left; }
+  .login-body { display:grid; grid-template-columns:200px 1fr; gap:26px; padding:26px 28px 8px; align-items:center; text-align:left; }
   .login-body .qr-box { margin:0; text-align:center; }
   .steps { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:0; list-style:none; }
   .steps li { background:#eef8f1; color:var(--gd); border-radius:999px; padding:5px 14px; font-weight:700; font-size:.98rem; }
@@ -118,7 +118,6 @@
   .figtbl th { background:#eaf2f8; }
   .bookcell > button:first-child { border-color:#8e44ad; color:#6c3483; background:#f8f0fc; }
   .booknote { background:#f8f0fc; border:2px solid #d7b5e8; border-radius:12px; padding:10px 14px; margin:10px 0; color:#4a235a; }
-  .login-body { text-align:center; } .login-body .steps { justify-content:center; }
 </style>
 </head>
 <body>
@@ -131,6 +130,11 @@
       <span class="hero-tag">三年級　國語生字語詞闖關</span>
     </div>
     <div class="login-body">
+      <div class="qr-box">
+        <img src="qr.svg" alt="掃描 QR Code 進入國語英雄傳" width="150" height="150">
+        <div class="qr-label">📱 掃描 QR Code 快速進入</div>
+        <div class="qr-url" id="qr-url"></div>
+      </div>
       <div>
         <ul class="steps"><li><b>1</b>選班級</li><li><b>2</b>點自己的座號姓名</li><li><b>3</b>開始闖關！</li></ul>
         <select id="p-class">
@@ -745,7 +749,7 @@
   };
   $('btn-rec-clear').onclick = () => { if (confirm('確定清除所有成績紀錄？')) { store.set('ch_records', []); showRecords(); } };
   $('btn-logout').onclick = () => { leave(); stopBeat(); player = null; $('p-class').selectedIndex = 0; $('roster').classList.add('hidden'); show('v-login'); };
-  
+  $('qr-url').textContent = 'https://cyysongyy.github.io/chinese-hero/';
   flushUnsent();
   show('v-login');
 })();
