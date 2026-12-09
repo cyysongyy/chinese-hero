@@ -140,6 +140,7 @@
       </div>
     </div>
     <div id="roster" class="roster hidden"></div>
+    <div class="teacher-bar"><div class="grp"><span class="glab">老師</span><a class="pillbtn" href="teacher.html">👩‍🏫 班級後台</a></div><div class="grp"><a class="pillbtn" href="principal.html">校長後台</a></div></div>
     <p class="note" style="text-align:center;margin:14px 0">題目由 AI 協助編寫、本校整理，僅供學生練習使用</p>
   </div>
 
@@ -207,7 +208,7 @@
 <script>
 (function () {
   "use strict";
-  const BACKEND = ''; // 國語版成績後台尚未建立
+  const BACKEND = '';
   const SID = (function () {
     try {
       let v = sessionStorage.getItem('ch_sid');
