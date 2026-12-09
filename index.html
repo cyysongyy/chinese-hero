@@ -64,12 +64,12 @@
   /* ---- 登入頁美化 ---- */
   #v-login { padding:0; overflow:hidden; }
   .hero { background:linear-gradient(135deg,#1e7e34 0%,#28a745 55%,#5cd17a 100%); color:#fff; padding:30px 28px 26px; position:relative; }
-  .hero::after { content:"➕ ➖ ✖️ ➗"; position:absolute; right:22px; top:18px; font-size:1.1rem; opacity:.35; letter-spacing:6px; }
+  .hero::after { content:"📖 ✏️ 📝"; position:absolute; right:22px; top:18px; font-size:1.1rem; opacity:.35; letter-spacing:6px; }
   .hero .hero-rocket { font-size:3rem; line-height:1; display:inline-block; animation:bob 2.4s ease-in-out infinite; }
   @keyframes bob { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
   .hero-rocket { display:block; } .hero h1 { color:#fff; font-size:2.3rem; margin:6px 0 4px; letter-spacing:2px; }
   .hero .hero-tag { display:inline-block; background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.45); padding:3px 14px; border-radius:999px; font-size:1rem; }
-  .login-body { display:grid; grid-template-columns:200px 1fr; gap:26px; padding:26px 28px 8px; align-items:center; text-align:left; }
+  .login-body { display:grid; grid-template-columns:1fr; gap:26px; padding:26px 28px 8px; align-items:center; text-align:left; }
   .login-body .qr-box { margin:0; text-align:center; }
   .steps { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:0; list-style:none; }
   .steps li { background:#eef8f1; color:var(--gd); border-radius:999px; padding:5px 14px; font-weight:700; font-size:.98rem; }
@@ -118,6 +118,7 @@
   .figtbl th { background:#eaf2f8; }
   .bookcell > button:first-child { border-color:#8e44ad; color:#6c3483; background:#f8f0fc; }
   .booknote { background:#f8f0fc; border:2px solid #d7b5e8; border-radius:12px; padding:10px 14px; margin:10px 0; color:#4a235a; }
+  .login-body { text-align:center; } .login-body .steps { justify-content:center; }
 </style>
 </head>
 <body>
