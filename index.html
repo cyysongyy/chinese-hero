@@ -127,7 +127,7 @@
     <div class="hero">
       <span class="hero-rocket">🚀</span>
       <h1>國語英雄傳</h1>
-      <span class="hero-tag">三年級　國語生字語詞闖關</span>
+      <span class="hero-tag">國小 1–6 全年級　國語生字語詞闖關</span>
     </div>
     <div class="login-body">
       <div class="qr-box">
@@ -209,6 +209,7 @@
 
 <script src="questions.js"></script>
 <script src="roster.js"></script>
+<script src="zhuyin.js"></script>
 <script>
 (function () {
   "use strict";
@@ -230,7 +231,7 @@
   }
   const $ = id => document.getElementById(id);
   const VIEWS = ['v-login', 'v-home', 'v-quiz', 'v-result', 'v-records', 'v-settings'];
-  const GRADES = ['3上','3下'];
+  const GRADES = ['1上','1下','2上','2下','3上','3下','4上','4下','5上','5下','6上','6下'];
   const CN = ['一','二','三','四','五','六'];
   const gname = g => CN[+g[0]-1] + '年級' + (g[1] === '上' ? '上學期' : '下學期');
   const mem = {};
@@ -558,7 +559,7 @@
     const list = $('q-list'); list.textContent = '';
     items.forEach((it, i) => {
       const h4 = el('h4', null, '第 ' + (i + 1) + ' 題　[' + it.type + ']' + (isBook && it.u ? '　' + it.u : ''));
-      if (useTTS()) { const sb = el('button', { class: 'speak', type: 'button' }, '🔊 唸題目'); sb.onclick = () => speakItem(it, sb); h4.append(sb); }
+      if (useTTS() && !/注音/.test(it.q)) { const sb = el('button', { class: 'speak', type: 'button' }, '🔊 唸題目'); sb.onclick = () => speakItem(it, sb); h4.append(sb); }
       const card = el('div', { class: 'q' }, h4, el('div', { class: 'qt' }, zy(it.q)));
       const fig = figureFor(it); if (fig) card.append(fig);
       if (it.type === '選擇') {

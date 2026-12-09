@@ -15,8 +15,13 @@ def lookup(w):
         json.dump(cache, open(CACHE, 'w', encoding='utf-8'), ensure_ascii=False)
     return cache[w]
 
+# 字典讀音與國小課本習慣不同的詞，不出字音題
+SKIP = {'蛻變', '蛻', '操場', '困難', '佩服', '模糊', '早上', '俐落', '蜿蜒', '蜿'}
+
 def zhuyin(word):
     """唯一讀音才回傳，破音字詞跳過"""
+    if word in SKIP:
+        return None
     d = lookup(word)
     if not d or not d.get('heteronyms'):
         return None
@@ -90,6 +95,18 @@ def lesson(title, chars, lines, rng):
             wrong = rng.sample([x for x in RADICALS if x != r and x not in c], 3)
             qs.append(item(f'「{c}」字的部首是什麼？', ALIAS.get(r, r), [ALIAS.get(x, x) for x in wrong], f'「{c}」的部首是「{ALIAS.get(r, r)}」。', '部首', rng))
             break
+    # 低年級語詞少：不足 10 題時，用本課其他語詞或單字補字音題
+    used = {x[1] for x in qs}
+    for w in list(dict.fromkeys(words)) + list(chars):
+        if len(qs) >= 10:
+            break
+        q = f'「{w}」的注音是哪一個？'
+        if q in used or len(w) > 3 or re.search('[一不]', w):
+            continue
+        z = zhuyin(w)
+        v = tone_variants(z, rng) if z else []
+        if len(v) == 3:
+            qs.append(item(q, z, v, f'「{w}」讀作 {z}。', '字音', rng))
     assert len(qs) == 10, (title, len(qs))
     return {'unit': title, 'qs': qs}
 
