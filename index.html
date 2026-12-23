@@ -495,8 +495,9 @@
   window.addEventListener('pagehide', leave);
   function goHome() {
     $('who').textContent = '👤 ' + player.cls + ' ' + player.seat + ' 號　' + player.name;
-    $('s-grade').selectedIndex = 0;
-    $('unit-area').classList.add('hidden');
+    const gi = CN.indexOf(String(player.cls || '')[0]);
+    if (gi >= 0) { $('s-grade').value = String(gi + 1); loadUnits(); }
+    else { $('s-grade').selectedIndex = 0; $('unit-area').classList.add('hidden'); }
     bookBanner();
     show('v-home');
   }
