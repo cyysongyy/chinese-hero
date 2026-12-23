@@ -31,13 +31,15 @@ for text, z in json.loads(mz[mz.index('{'):mz.rindex('}') + 1]).items():
 # 依詞語指定讀音（後面的規則蓋過前面）
 OVERRIDE = json.load(open('zhuyin_fix.json', encoding='utf-8')) if os.path.exists('zhuyin_fix.json') else {}
 
+FALLBACK = json.load(open('zhuyin_fallback.json', encoding='utf-8')) if os.path.exists('zhuyin_fallback.json') else {}
+
 def annotate(text):
     chars = list(text)
     z = {}
     for i, c in enumerate(chars):
         if HAN.match(c):
             r = readings(c)
-            z[i] = common[c].most_common(1)[0][0] if common[c] else (r[0] if r else '')
+            z[i] = common[c].most_common(1)[0][0] if common[c] else (r[0] if r else FALLBACK.get(c, ''))
             assert z[i], (c, text)
     for word, val in OVERRIDE.items():
         start = text.find(word)

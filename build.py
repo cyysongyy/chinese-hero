@@ -127,5 +127,12 @@ for path in sorted(glob.glob('bank/*.txt')):
         elif ln.strip():
             cur[2].append(ln.strip())
     QB[grade] = [lesson(t, c, l, random.Random(grade + t)) for t, c, l in units]
+# 課文深究題（自編，不含課文原文）：依「第N課」併入對應單元，排在最後
+if os.path.exists('deep_questions.json'):
+    for grade, items in json.load(open('deep_questions.json', encoding='utf-8')).items():
+        for q in items:
+            no = re.match(r'第(\d+)課', q[6]).group(1)
+            u = next(u for u in QB[grade] if re.match(r'第%s課' % no, u['unit']))
+            u['qs'].append(['選擇'] + q[1:6] + [''])
 open('questions.js', 'w', encoding='utf-8', newline='\n').write('window.QB=' + json.dumps(QB, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print({g: sum(len(u['qs']) for u in v) for g, v in QB.items()})
