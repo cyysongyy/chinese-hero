@@ -26,6 +26,8 @@ sub(r"function leave\(\) \{\n    if \(!player\) return;", "function leave() {\n 
 sub(r'➕ ➖ ✖️ ➗', '📖 ✏️ 📝')
 sub(r'僅供學生練習使用', '僅供校內練習之用')
 sub(r'https://cyysongyy\.github\.io/math-hero/', URL)
+from semester_patch import patch
+s = patch(s)
 open('index.html', 'w', encoding='utf-8', newline='\n').write(s)
 shutil.copy(SRC + r'\roster.js', 'roster.js')
 
