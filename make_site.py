@@ -24,6 +24,7 @@ sub(r'<script src="(?:hard|figures)\.js"></script>\n', '', 2)
 sub(r"if \(useTTS\(\)\) \{", "if (useTTS() && !/注音/.test(it.q)) {")   # 字音題不唸，避免洩題
 sub(r"function leave\(\) \{\n    if \(!player\) return;", "function leave() {\n    if (!player || !BACKEND) return;")
 sub(r'➕ ➖ ✖️ ➗', '📖 ✏️ 📝')
+sub(r'僅供學生練習使用', '僅供校內練習之用')
 sub(r'https://cyysongyy\.github\.io/math-hero/', URL)
 open('index.html', 'w', encoding='utf-8', newline='\n').write(s)
 shutil.copy(SRC + r'\roster.js', 'roster.js')
