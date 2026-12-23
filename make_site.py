@@ -27,7 +27,8 @@ sub(r'➕ ➖ ✖️ ➗', '📖 ✏️ 📝')
 sub(r'僅供學生練習使用', '僅供校內練習之用')
 sub(r'https://cyysongyy\.github\.io/math-hero/', URL)
 from semester_patch import patch
-s = patch(s)
+if 'curSem' not in s:   # 數學版已含此功能時不重複套用
+    s = patch(s)
 open('index.html', 'w', encoding='utf-8', newline='\n').write(s)
 shutil.copy(SRC + r'\roster.js', 'roster.js')
 
