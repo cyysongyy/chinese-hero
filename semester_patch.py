@@ -11,6 +11,20 @@ def patch_class(s):
     assert old in s
     return s.replace(old, new, 1)
 
+def patch_sem(s):
+    """年級選單旁加「學期」選單：預設依日期自動，學生也可手動改選上／下學期。"""
+    def sub(old, new):
+        nonlocal s
+        assert old in s, old
+        s = s.replace(old, new, 1)
+    sub('<select id="s-grade"></select><span id="sem-note" class="twnote"></span>',
+        '<select id="s-grade"></select>\n    <select id="s-sem" style="margin-top:8px"><option value="">學期：依日期自動</option><option value="上">上學期</option><option value="下">下學期</option></select><span id="sem-note" class="twnote"></span>')
+    sub("  function loadUnits() {\n    grade = $('s-grade').value + curSem();\n    $('sem-note').textContent = '　依日期自動選擇：' + gname(grade);",
+        "  function loadUnits() {\n    if (!$('s-grade').value) return;\n    const manual = $('s-sem').value;\n    grade = $('s-grade').value + (manual || curSem());\n    $('sem-note').textContent = '　' + (manual ? '已選擇：' : '依日期自動選擇：') + gname(grade);")
+    sub("  $('s-grade').onchange = loadUnits;", "  $('s-grade').onchange = loadUnits;\n  $('s-sem').onchange = loadUnits;")
+    sub("    const gi = CN.indexOf(", "    $('s-sem').value = '';\n    const gi = CN.indexOf(")
+    return s
+
 def patch(s):
     def sub(pattern, new):
         nonlocal s
@@ -25,4 +39,4 @@ def patch(s):
         "  function loadUnits() {\n    grade = $('s-grade').value + curSem();\n"
         "    $('sem-note').textContent = '　依日期自動選擇：' + gname(grade);")
     sub(r'<select id="s-grade"></select>', '<select id="s-grade"></select><span id="sem-note" class="twnote"></span>')
-    return patch_class(s)
+    return patch_sem(patch_class(s))
