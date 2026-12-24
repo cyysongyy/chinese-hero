@@ -16,8 +16,8 @@ sub(r"const GRADES = \[[^\]]*\];", "const GRADES = ['1上','1下','2上','2下',
 sub(r"mh_", "ch_")                      # 與數學版同網域，瀏覽器紀錄要分開
 sub(r"數學英雄傳", "國語英雄傳")
 sub(r"國小 1–6 全年級　數學闖關", "國小 1–6 全年級　國語生字語詞闖關")
-sub(r'\s*<div class="howto">.*?</video>\s*</div>', '')
-sub(r'\s*<div class="teacher-bar">.*?</div>\s*(?=<p class="note")', '\n    <div class="teacher-bar"><div class="grp"><span class="glab">老師</span><a class="pillbtn" href="teacher.html">👩‍🏫 班級後台</a></div><div class="grp"><a class="pillbtn" href="principal.html">校長後台</a></div></div>\n    ')
+sub(r'<p>約 \d 分 \d+ 秒。</p>', '<p>約 2 分 5 秒。</p>')   # 國語版也保留說明影片（student-guide.mp4）
+sub(r'\s*<div class="teacher-bar">.*?</div>\s*(?=<p class="note")', '\n    <div class="teacher-bar"><div class="grp"><span class="glab">學生／家長</span><a class="pillbtn" href="student-guide.html">📖 使用說明</a></div><div class="grp"><span class="glab">老師</span><a class="pillbtn" href="teacher.html">👩‍🏫 班級後台</a></div><div class="grp"><a class="pillbtn" href="principal.html">校長後台</a></div></div>\n    ')
 if not GAS:
     sub(r'成績會記錄給老師。', '試用版：成績只存在這台電腦。')
 sub(r'<script src="(?:hard|figures)\.js"></script>\n', '', 2)
